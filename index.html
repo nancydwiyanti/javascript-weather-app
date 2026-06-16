@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+</head>
+<body>
+
+    <h1>Weather App</h1>
+
+    <input type="text" id="kota" placeholder="Masukkan nama kota">
+
+    <button onclick="cariCuaca()">
+        Cari Cuaca
+    </button>
+
+    <div id="hasil"></div>
+
+    <script>
+
+        async function cariCuaca() {
+            let kota = document.getElementById("kota").value;
+                if (kota.trim() === "") {
+                    alert("Nama kota tidak boleh kosong");
+                    return;
+                }
+
+            document.getElementById("hasil").innerHTML = 
+            "<p>Mencari cuaca untuk " + kota + "...</p>";
+
+            try {
+                let response = await fetch(
+                    "https://wttr.in/" + kota + "?format=j1"
+                );
+                let data = await response.json();
+                let suhu = data.current_condition[0].temp_C;
+                let kelembapan = data.current_condition[0].humidity;
+                let kondisi = data.current_condition[0].weatherDesc[0].value;
+                let angin = data.current_condition[0].windspeedKmph; 
+                document.getElementById("hasil").innerHTML =
+                "<h3>Kota: " + kota + "</h3>" +
+                "<p>Suhu: " + suhu + "°C</p>" +
+                "<p>Kelembapan: " + kelembapan + "%</p>" +
+                "<p>Kondisi: " + kondisi + "</p>" +
+                "<p>Kecepatan Angin: " + angin + " km/h</p>";
+               
+            } catch (error) {
+                console.log(error);
+            }
+            
+        }
+
+    </script>
+
+</body>
+</html>
